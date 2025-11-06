@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Pelaporan Gizi</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Menggunakan font Inter */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Abu-abu muda */
+        }
+        .card {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border-radius: 1rem;
+        }
+        .input-field {
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+            width: 100%;
+        }
+        .input-field:focus {
+            border-color: #3b82f6; /* Biru */
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+            outline: none;
+        }
+        .imt-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px; /* Full rounded */
+            font-weight: 600;
+            font-size: 0.75rem;
+            line-height: 1;
+            display: inline-block;
+            text-align: center;
+        }
+        .nav-link {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.2s;
+            white-space: nowrap; /* Mencegah patah kata */
+        }
+        .nav-link:hover {
+            background-color: #e0f2fe; /* blue-100 */
+        }
+        .nav-active {
+            font-weight: 700;
+            color: #1d4ed8; /* blue-700 */
+            background-color: #bfdbfe; /* blue-200 */
+        }
+        /* Responsif untuk menu navigasi */
+        .nav-menu {
+            display: flex;
+            gap: 0.5rem;
+        }
+        @media (max-width: 767px) {
+            .nav-menu {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .nav-link {
+                text-align: center;
+            }
+        }
+        /* Konten yang disembunyikan secara default */
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        
+        <!-- START: Judul Aplikasi (e-GoGizi) -->
+        <div class="text-center mb-4">
+            <h1 class="text-4xl font-extrabold text-blue-700 tracking-tight">e-GoGizi</h1>
+        </div>
+        <!-- END: Judul Aplikasi (e-GoGizi) -->
+
+        <!-- Navigasi Menu (Navbar) -->
+        <nav class="bg-white p-4 rounded-xl shadow-lg mb-8">
+            <div class="nav-menu md:flex md:justify-around text-sm text-gray-600">
+                <!-- BERANDA adalah tautan AKTIF dan menargetkan #profil -->
+                <a href="#profil" class="nav-link nav-active" data-target="profil">
+                    BERANDA
+                </a>
+                <!-- INPUT DATA DAN REKAP HASIL -->
+                <a href="#input-data" class="nav-link" data-target="input-data-container">
+                    INPUT DATA DAN REKAP HASIL
+                </a>
+                <a href="#edukasi" class="nav-link" data-target="edukasi">
+                    EDUKASI
+                </a>
+                <a href="#tentang-kami" class="nav-link" data-target="tentang-kami">
+                    TENTANG KAMI
+                </a>
+            </div>
+        </nav>
+        <!-- AKHIR: Navigasi Menu (Navbar) -->
+
+        <header class="text-center mb-8">
+            <!-- Sub Judul Utama -->
+            <h2 class="text-2xl font-extrabold text-gray-800">Gizi Seimbang Setiap Hari, Energi Positif Sepanjang Hari</h2>
+        </header>
+        
+        <!-- ============================================== -->
+        <!-- Bagian Konten Profil (Target tautan #profil) -->
+        <!-- ============================================== -->
+        <div id="profil" class="content-section active card bg-white p-6 md:p-8 mb-8">
+             <h3 class="text-xl font-semibold mb-6 text-blue-600">Profil e-GoGizi</h3>
+             <p class="text-gray-700">Selamat datang di Profil e-GoGizi — platform digital yang dikembangkan untuk mendukung tenaga gizi dan tenaga kesehatan dalam memantau, melaporkan, dan mengevaluasi status gizi individu maupun kelompok. Melalui e-GoGizi, Anda dapat mengakses ringkasan data gizi secara komprehensif serta memperoleh sumber edukasi gizi seimbang yang berbasis ilmu dan data terbaru.</p>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- Bagian Input Data dan Rekap (Target tautan #input-data) -->
+        <!-- Menggabungkan formulir dan rekap dalam satu container agar mudah disembunyikan/ditampilkan -->
+        <!-- ============================================== -->
+        <div id="input-data-container" class="content-section mb-8">
+            <!-- Card Input Data -->
+            <div class="card bg-white p-6 md:p-8 mb-8">
+                <!-- H2 di bawah header utama, yang sebelumnya berisi 'Data Pelapor', kini dikosongkan -->
+                <h3 class="text-xl font-semibold mb-6 text-gray-700"></h3> 
+                <form id="nutritionForm" class="space-y-4">
+
+                    <!-- 1. Tanggal -->
+                    <div>
+                        <label for="tanggal" class="block text-sm font-medium text-gray-700 mb-1">Tanggal</label>
+                        <input type="date" id="tanggal" class="input-field" required>
+                    </div>
+
+                    <!-- 2. Nama -->
+                    <div>
+                        <label for="nama" class="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap</label>
+                        <input type="text" id="nama" class="input-field" placeholder="Cth: Budi Santoso" required>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- 3. Usia -->
+                        <div>
+                            <label for="usia" class="block text-sm font-medium text-gray-700 mb-1">Usia (Tahun)</label>
+                            <input type="number" id="usia" class="input-field" min="1" max="150" placeholder="Cth: 30" required>
+                        </div>
+
+                        <!-- 4. Jenis Kelamin -->
+                        <div>
+                            <label for="jenisKelamin" class="block text-sm font-medium text-gray-700 mb-1">Jenis Kelamin</label>
+                            <select id="jenisKelamin" class="input-field appearance-none cursor-pointer" required>
+                                <option value="" disabled selected>Pilih Jenis Kelamin</option>
+                                <option value="Laki-Laki">Laki-Laki</option>
+                                <option value="Perempuan">Perempuan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- 5. Berat Badan (kg) -->
+                        <div>
+                            <label for="beratBadan" class="block text-sm font-medium text-gray-700 mb-1">Berat Badan (kg)</label>
+                            <input type="number" step="0.1" id="beratBadan" class="input-field" min="1" max="500" placeholder="Cth: 70.5" required>
+                        </div>
+
+                        <!-- 6. Tinggi Badan (meter) -->
+                        <div>
+                            <label for="tinggiBadan" class="block text-sm font-medium text-gray-700 mb-1">Tinggi Badan (meter)</label>
+                            <input type="number" step="0.01" id="tinggiBadan" class="input-field" min="0.5" max="3" placeholder="Cth: 1.75" required>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Simpan -->
+                    <button type="submit" id="saveButton" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-150 ease-in-out mt-4 disabled:bg-gray-400">
+                        Simpan Laporan Gizi
+                    </button>
+                    
+                    <div id="messageBox" class="p-3 text-center rounded-lg hidden"></div>
+                </form>
+            </div>
+
+            <!-- Card Laporan Tersimpan (Rekap) -->
+            <div class="card bg-white p-6 md:p-8">
+                <h3 class="text-xl font-semibold mb-6 text-gray-700">Laporan Gizi Tersimpan (Rekap Tabel)</h3>
+                <p id="userIdDisplay" class="text-xs text-gray-500 mb-4">ID Pengguna: Menunggu Autentikasi...</p>
+                
+                <!-- Kontainer untuk Tabel Rekap - Menggunakan overflow-auto agar responsif di mobile -->
+                <div class="overflow-x-auto rounded-lg shadow-md border border-gray-200">
+                    <div id="reportsList">
+                        <!-- Data Laporan (Tabel) akan dimasukkan di sini oleh JavaScript -->
+                        <p id="loadingIndicator" class="p-6 text-center text-gray-500">Memuat data...</p>
+                    </div>
+                </div>
+
+                <div id="noDataMessage" class="hidden text-center p-6 border border-dashed border-gray-300 rounded-lg bg-gray-50 mt-4">
+                    <p class="text-gray-500 font-medium">Belum ada laporan yang tersimpan.</p>
+                    <p class="text-sm text-gray-400 mt-1">Gunakan formulir di atas untuk menyimpan data pertama Anda.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- Bagian Edukasi (Target tautan #edukasi) -->
+        <!-- ============================================== -->
+        <div id="edukasi" class="content-section card bg-white p-6 md:p-8 mb-8">
+            <h3 class="text-2xl font-bold mb-6 text-green-700">Materi Edukasi: Gizi Seimbang</h3>
+
+            <!-- Pengertian Gizi Seimbang -->
+            <div class="mb-6 border-b pb-4">
+                <h4 class="text-xl font-semibold mb-2 text-gray-800">🥗 Pengertian Gizi Seimbang</h4>
+                <p class="text-gray-700 mb-2">Gizi seimbang adalah susunan pangan sehari-hari yang mengandung zat gizi dalam jenis dan jumlah yang sesuai dengan kebutuhan tubuh.</p>
+                <p class="text-gray-700">Tujuannya adalah untuk memelihara kesehatan, mendukung pertumbuhan, serta mencegah masalah gizi — baik gizi kurang maupun gizi lebih.</p>
+                <p class="text-gray-600 mt-2 italic text-sm">Konsep gizi seimbang menggantikan istilah lama “4 Sehat 5 Sempurna”, karena lebih menekankan kecukupan, keanekaragaman, dan keseimbangan asupan makanan serta gaya hidup sehat.</p>
+            </div>
+            
+            <!-- Prinsip Utama Gizi Seimbang (4 Pilar) -->
+            <div class="mb-6 border-b pb-4">
+                <h4 class="text-xl font-semibold mb-4 text-gray-800">🍽️ Prinsip Utama Gizi Seimbang (4 Pilar)</h4>
+                <ul class="space-y-3 text-gray-700">
+                    <li class="flex items-start">
+                        <span class="mr-3 mt-1 text-green-600">🥦</span>
+                        <div>
+                            <span class="font-medium">Mengonsumsi aneka ragam pangan:</span>
+                            <span class="text-sm block">Tidak ada satu jenis makanan yang mengandung semua zat gizi yang dibutuhkan tubuh. Kombinasikan karbohidrat, protein, sayur, buah, dan sumber lemak sehat setiap hari.</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="mr-3 mt-1 text-blue-600">🏃‍♀️</span>
+                        <div>
+                            <span class="font-medium">Melakukan aktivitas fisik secara teratur:</span>
+                            <span class="text-sm block">Minimal 30 menit setiap hari, seperti berjalan kaki, bersepeda, atau olahraga ringan agar metabolisme tetap optimal.</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="mr-3 mt-1 text-yellow-600">⚖️</span>
+                        <div>
+                            <span class="font-medium">Menjaga berat badan ideal:</span>
+                            <span class="text-sm block">Pantau berat dan tinggi badan secara berkala dengan menghitung Indeks Massa Tubuh (IMT) untuk mengetahui status gizi Anda.</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="mr-3 mt-1 text-pink-600">🧼</span>
+                        <div>
+                            <span class="font-medium">Membiasakan perilaku hidup bersih:</span>
+                            <span class="text-sm block">Cuci tangan sebelum makan dan setelah dari toilet, serta jaga kebersihan bahan makanan untuk mencegah penyakit.</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Isi Piringku -->
+            <div class="mb-6 border-b pb-4">
+                <h4 class="text-xl font-semibold mb-4 text-gray-800">🍱 Isi Piringku</h4>
+                <p class="text-gray-700 mb-4">Pedoman praktis dari Kementerian Kesehatan RI untuk penerapan gizi seimbang: </p>
+                <ul class="list-disc list-inside space-y-2 ml-4 text-gray-700">
+                    <li><span class="font-medium">½ piring:</span> Sayur dan buah</li>
+                    <li><span class="font-medium">¼ piring:</span> Karbohidrat (nasi, kentang, jagung, roti, dsb.)</li>
+                    <li><span class="font-medium">¼ piring:</span> Protein (ikan, telur, ayam, tahu, tempe, dsb.)</li>
+                    <li>Minum air putih cukup, dan batasi gula, garam, serta lemak.</li>
+                </ul>
+            </div>
+
+            <!-- Tujuan Edukasi Gizi Seimbang -->
+            <div class="mb-2">
+                <h4 class="text-xl font-semibold mb-4 text-gray-800">💡 Tujuan Edukasi Gizi Seimbang</h4>
+                <ul class="list-disc list-inside space-y-2 ml-4 text-gray-700">
+                    <li>Meningkatkan kesadaran masyarakat akan pentingnya pola makan sehat.</li>
+                    <li>Menurunkan risiko penyakit tidak menular (obesitas, diabetes, hipertensi, dll).</li>
+                    <li>Menunjang pertumbuhan optimal pada anak, remaja, dan ibu hamil.</li>
+                    <li>Meningkatkan produktivitas dan kualitas hidup masyarakat.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- ============================================== -->
+        <!-- Bagian Tentang Kami (Target tautan #tentang-kami) -->
+        <!-- ============================================== -->
+        <div id="tentang-kami" class="content-section card bg-white p-6 md:p-8 mb-8">
+            <h3 class="text-2xl font-bold mb-6 text-blue-600">Tim Pengembang e-GoGizi</h3>
+            
+            <div class="space-y-6 text-gray-700">
+                <p>e-GoGizi dikembangkan oleh tim multi-disiplin yang berdedikasi untuk meningkatkan kesehatan masyarakat melalui teknologi informasi gizi yang akurat dan mudah diakses.</p>
+
+                <!-- Misi -->
+                <div class="border-l-4 border-blue-500 pl-4">
+                    <h4 class="text-xl font-semibold mb-2 text-gray-800 flex items-center">
+                        <span class="text-2xl mr-2">🎯</span> Misi Kami
+                    </h4>
+                    <p class="text-sm">Menyediakan platform digital yang handal bagi tenaga kesehatan untuk pelaporan dan pemantauan status gizi secara *real-time*, mendukung pengambilan keputusan berbasis data untuk intervensi gizi yang lebih efektif dan tepat sasaran.</p>
+                </div>
+
+                <!-- Anggota Tim Mock -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Anggota 1 -->
+                    <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                        <p class="font-bold text-lg text-gray-800">Lia Clarinda Suwondo</p>
+                        <p class="text-blue-500 text-sm">AHLI GIZI</p>
+                        <!-- NIM yang sudah ditambahkan -->
+                        <p class="text-xs font-semibold text-gray-600">NIM: P17111255001</p>
+                        <p class="text-xs mt-2 text-gray-600">Bertanggung jawab atas validitas data klinis, interpretasi IMT, dan konten edukasi gizi.</p>
+                    </div>
+                    
+                    <!-- KOTAK SARAN DAN KRITIK -->
+                    <a href="https://wa.me/6285648481168?text=Saya%20memiliki%20saran%20untuk%20e-GoGizi%3A%20" 
+                       target="_blank" 
+                       class="bg-green-100 hover:bg-green-200 p-4 rounded-lg border border-green-300 transition duration-150 ease-in-out flex items-center justify-center text-center group cursor-pointer">
+                        <div class="space-y-1">
+                            <svg class="w-8 h-8 mx-auto text-green-600 group-hover:text-green-700" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2C6.477 2 2 6.477 2 12c0 1.666.417 3.238 1.155 4.636l-.887 3.255a.5.5 0 0 0 .614.614l3.255-.887A9.954 9.954 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm3.76 13.918c-.146-.073-.85-.422-.984-.473s-.234-.073-.332.073c-.098.146-.381.473-.465.568-.083.098-.166.098-.309.049-.142-.049-.597-.22-.718-.392s-.142-.25-.098-.332c.044-.084.146-.146.22-.22s.073-.146.117-.23c.044-.073.022-.138-.01-.205-.033-.067-.297-.714-.407-.978-.11-.264-.22-.22-.303-.22-.079 0-.171-.01-.263-.01s-.234.022-.358.318c-.125.296-.481.442-.647.514-.167.073-.324.11-.606.073-.282-.036-.61-.11-.744-.367-.135-.256-.445-.989-.445-1.884 0-.895.488-1.339.67-1.554.18-.215.394-.258.529-.258.135 0 .234-.015.332-.015s.264.044.407.202c.142.16.202.37.286.495.083.125.218.37.353.606.135.237.245.26.37.22.126-.038.568-.21.782-.426.213-.215.19-.398.135-.496-.054-.098-.19-.283-.264-.408-.073-.125-.066-.104-.044-.215.022-.11.146-.275.22-.442.073-.167.367-.426.54-.426.173 0 .27.066.407.066.135 0 .349.03.522.258.173.228.605 1.488.647 1.597.043.11.043.19.01.357-.033.167-.142.257-.27.355z"/>
+                            </svg>
+                            <p class="font-bold text-gray-800 text-sm md:text-base">Kirim Saran & Kritik</p>
+                            <p class="text-xs text-gray-600">Klik untuk menghubungi kami via WhatsApp</p>
+                        </div>
+                    </a>
+                </div>
+
+                <p class="text-sm pt-4 italic text-gray-500">Kami terus berupaya memperluas fitur dan konten edukasi untuk menjadikan e-GoGizi alat yang paling bermanfaat bagi Anda.</p>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- Firebase SDK Imports -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { 
+            getAuth, 
+            signInAnonymously, 
+            signInWithCustomToken, 
+            onAuthStateChanged 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { 
+            getFirestore, 
+            collection, 
+            addDoc, 
+            onSnapshot, 
+            query, 
+            orderBy, 
+            serverTimestamp,
+            deleteDoc, 
+            doc 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        
+        // Konstanta Global dari Lingkungan Canvas
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let db, auth, userId = null;
+
+        const reportsList = document.getElementById('reportsList');
+        const nutritionForm = document.getElementById('nutritionForm');
+        const saveButton = document.getElementById('saveButton');
+        const messageBox = document.getElementById('messageBox');
+        const userIdDisplay = document.getElementById('userIdDisplay');
+        const loadingIndicator = document.getElementById('loadingIndicator');
+        const noDataMessage = document.getElementById('noDataMessage');
+        const contentSections = document.querySelectorAll('.content-section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        // Fungsi untuk menentukan kategori IMT dan mendapatkan warna
+        function getImtCategory(imt) {
+            let category = '';
+            let color = '';
+
+            if (imt < 18.5) {
+                category = 'Kurang';
+                color = 'bg-yellow-400 text-gray-800';
+            } else if (imt >= 18.5 && imt <= 24.9) {
+                category = 'Normal';
+                color = 'bg-green-500 text-white';
+            } else if (imt >= 25 && imt <= 29.9) {
+                category = 'Lebih';
+                color = 'bg-orange-500 text-white';
+            } else if (imt >= 30) {
+                category = 'Obesitas';
+                color = 'bg-red-500 text-white';
+            } else {
+                category = 'N/A';
+                color = 'bg-gray-300 text-gray-700';
+            }
+            return { category, color };
+        }
+
+        // Fungsi untuk menampilkan pesan (menggantikan alert)
+        function showMessage(message, type = 'success') {
+            messageBox.textContent = message;
+            messageBox.classList.remove('hidden', 'bg-red-100', 'text-red-800', 'bg-green-100', 'text-green-800');
+            
+            if (type === 'error') {
+                messageBox.classList.add('bg-red-100', 'text-red-800');
+            } else {
+                messageBox.classList.add('bg-green-100', 'text-green-800');
+            }
+
+            setTimeout(() => {
+                messageBox.classList.add('hidden');
+            }, 5000);
+        }
+
+        // --- Fungsi Navigasi Konten ---
+        function navigate(targetId) {
+            // Sembunyikan semua bagian konten
+            contentSections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Hapus kelas aktif dari semua tautan navigasi
+            navLinks.forEach(link => {
+                link.classList.remove('nav-active');
+            });
+
+            // Tampilkan bagian konten yang ditargetkan
+            const targetElement = document.getElementById(targetId);
+            if (targetElement) {
+                targetElement.classList.add('active');
+            }
+
+            // Atur kelas aktif pada tautan yang diklik
+            const activeLink = document.querySelector(`.nav-link[data-target="${targetId}"]`);
+            if (activeLink) {
+                activeLink.classList.add('nav-active');
+            }
+        }
+
+        // Tambahkan event listener untuk navigasi
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = e.currentTarget.getAttribute('data-target');
+                navigate(targetId);
+            });
+        });
+
+        // Set default tampilan awal (Profil)
+        // Pastikan navigasi dipanggil untuk mengatur kelas aktif yang benar saat dimuat
+        const initialTarget = window.location.hash ? window.location.hash.substring(1) : 'profil';
+        navigate(initialTarget);
+        
+        // --- Inisialisasi Firebase dan Autentikasi ---
+        async function initializeFirebase() {
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                
+                // Autentikasi Pengguna
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                // Setelah autentikasi berhasil
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        userId = user.uid;
+                        userIdDisplay.textContent = `ID Pengguna: ${userId}`;
+                        // Mulai mendengarkan data setelah autentikasi
+                        listenForReports();
+                    } else {
+                        userIdDisplay.textContent = 'ID Pengguna: Tidak terautentikasi';
+                    }
+                });
+
+            } catch (error) {
+                console.error("Kesalahan saat inisialisasi Firebase atau Autentikasi:", error);
+                showMessage("Gagal memuat layanan. Periksa konsol untuk detail.", 'error');
+            }
+        }
+
+        // --- Fungsi Penyimpanan Data ---
+        async function saveReport(data) {
+            if (!userId) {
+                showMessage("Autentikasi belum siap. Coba lagi sebentar.", 'error');
+                return;
+            }
+
+            saveButton.disabled = true;
+            saveButton.textContent = 'Menyimpan...';
+
+            // Hitung IMT
+            const imtValue = (data.beratBadan / (data.tinggiBadan * data.tinggiBadan)).toFixed(2);
+            const { category: imtCategory } = getImtCategory(parseFloat(imtValue));
+            
+            try {
+                const collectionPath = `artifacts/${appId}/users/${userId}/laporan_gizi`;
+                await addDoc(collection(db, collectionPath), {
+                    ...data,
+                    imt: imtValue,
+                    kategoriImt: imtCategory,
+                    timestamp: serverTimestamp() 
+                });
+                
+                showMessage(`Laporan gizi berhasil disimpan! IMT Anda: ${imtValue} (${imtCategory})`);
+                nutritionForm.reset(); // Kosongkan formulir setelah sukses
+
+            } catch (e) {
+                console.error("Kesalahan saat menambahkan dokumen: ", e);
+                showMessage("Gagal menyimpan data. Silakan coba lagi.", 'error');
+            } finally {
+                saveButton.disabled = false;
+                saveButton.textContent = 'Simpan Laporan Gizi';
+            }
+        }
+
+        // --- Fungsi Penghapusan Data ---
+        window.deleteReport = async function(docId) {
+            if (!userId) {
+                showMessage("Autentikasi belum siap.", 'error');
+                return;
+            }
+            
+            const deleteButton = document.querySelector(`button[onclick="deleteReport('${docId}')"]`);
+            if (deleteButton) {
+                deleteButton.disabled = true;
+                deleteButton.textContent = 'Menghapus...';
+            }
+
+            const collectionPath = `artifacts/${appId}/users/${userId}/laporan_gizi`;
+            const docRef = doc(db, collectionPath, docId);
+
+            try {
+                await deleteDoc(docRef);
+                showMessage("Laporan berhasil dihapus.", 'success');
+            } catch (e) {
+                console.error("Kesalahan saat menghapus dokumen: ", e);
+                showMessage("Gagal menghapus data. Silakan coba lagi.", 'error');
+            }
+        }
+
+        // --- Menangani Pengiriman Formulir ---
+        nutritionForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const beratBadan = parseFloat(document.getElementById('beratBadan').value);
+            const tinggiBadan = parseFloat(document.getElementById('tinggiBadan').value);
+
+            const data = {
+                tanggal: document.getElementById('tanggal').value,
+                nama: document.getElementById('nama').value.trim(),
+                usia: parseInt(document.getElementById('usia').value, 10),
+                jenisKelamin: document.getElementById('jenisKelamin').value,
+                beratBadan: beratBadan,
+                tinggiBadan: tinggiBadan
+            };
+
+            // Validasi input numerik
+            if (isNaN(data.usia) || isNaN(data.beratBadan) || isNaN(data.tinggiBadan) || data.tinggiBadan <= 0) {
+                showMessage("Pastikan Usia, Berat Badan, dan Tinggi Badan diisi dengan angka yang valid.", 'error');
+                return;
+            }
+
+            saveReport(data);
+        });
+
+        // --- Fungsi Memuat Data Real-time (onSnapshot) dan Render Tabel ---
+        function listenForReports() {
+            if (!db || !userId) return;
+
+            const collectionPath = `artifacts/${appId}/users/${userId}/laporan_gizi`;
+            
+            // Query untuk mendapatkan laporan terbaru (diurutkan berdasarkan timestamp)
+            const q = query(collection(db, collectionPath), orderBy("timestamp", "desc"));
+
+            // Mulai mendengarkan perubahan data secara real-time
+            onSnapshot(q, (snapshot) => {
+                loadingIndicator.classList.add('hidden');
+                reportsList.innerHTML = ''; // Hapus laporan lama
+
+                if (snapshot.empty) {
+                    noDataMessage.classList.remove('hidden');
+                    return;
+                }
+                
+                noDataMessage.classList.add('hidden');
+                
+                let tableHTML = `
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tanggal</th>
+                                <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nama</th>
+                                <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">BB/TB</th>
+                                <th class="px-3 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">IMT</th>
+                                <th class="px-3 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Kategori</th>
+                                <th class="px-3 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                `;
+
+                snapshot.forEach((doc) => {
+                    const report = doc.data();
+                    const dateObj = report.timestamp ? report.timestamp.toDate() : new Date();
+                    // Format tanggal agar lebih pendek untuk tabel
+                    const formattedDate = dateObj.toLocaleDateString('id-ID', {
+                        day: '2-digit', month: 'short', year: 'numeric'
+                    });
+                    
+                    const imt = report.imt || 'N/A';
+                    const { category, color } = getImtCategory(parseFloat(imt));
+                    
+                    tableHTML += `
+                        <tr>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm text-gray-500">${formattedDate}</td>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm font-medium text-gray-900">${report.nama}</td>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm text-gray-500">${report.beratBadan}kg / ${report.tinggiBadan}m</td>
+                            <td class="px-3 py-3 whitespace-nowrap text-center text-sm text-gray-800 font-bold">${imt}</td>
+                            <td class="px-3 py-3 whitespace-nowrap text-center">
+                                <span class="imt-badge ${color}">${category}</span>
+                            </td>
+                            <td class="px-3 py-3 whitespace-nowrap text-center text-sm font-medium">
+                                <button onclick="deleteReport('${doc.id}')" class="text-red-600 hover:text-red-900 transition duration-150 ease-in-out bg-red-100 p-1 rounded-md text-xs font-semibold">
+                                    Hapus
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                tableHTML += `
+                        </tbody>
+                    </table>
+                `;
+                reportsList.innerHTML = tableHTML;
+            }, (error) => {
+                console.error("Kesalahan saat mendengarkan data: ", error);
+                loadingIndicator.textContent = 'Gagal memuat data laporan.';
+                loadingIndicator.classList.remove('hidden');
+                noDataMessage.classList.add('hidden');
+            });
+        }
+
+        // Mulai inisialisasi Firebase saat dokumen dimuat
+        initializeFirebase();
+
+    </script>
+</body>
+</html>
